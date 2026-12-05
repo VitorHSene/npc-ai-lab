@@ -32,12 +32,12 @@ public final class HearingConfig {
     public double breakStartDistance = 4;
     public double breakMaxDistance = 15;
 
-    /** Footsteps: one noise every stepEveryBlocks moved on the ground. Crouching is silent. */
+    /** Footsteps: one noise every stepEveryBlocks moved on the ground. Crouching is silent; "run" is the normal gait, "walk" the slow one. */
     public double stepEveryBlocks = 2;
     public double stepStartDistance = 2;
-    public double walkStepDistance = 4;
-    public double runStepDistance = 8;
-    public double sprintStepDistance = 16;
+    public double walkStepDistance = 6;
+    public double runStepDistance = 14;
+    public double sprintStepDistance = 22;
     public double jumpDistance = 8;
     public double landDistance = 10;
     public double hardLandDistance = 18;
