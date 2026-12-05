@@ -5,6 +5,7 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import org.joml.Vector3d;
 
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /** The most important noise each NPC heard recently. A louder noise replaces a quieter one; an old one fades out. */
@@ -19,7 +20,19 @@ public final class NoiseMemory {
     // ponytail: keyed by Ref, entries die with the NPC on the next read; a component on the NPC if this needs to persist
     private static final Map<Ref<EntityStore>, Heard> HEARD = new ConcurrentHashMap<>();
 
+    // NPCs whose Role has a HeardNoise sensor; only they are worth working out what they heard.
+    private static final Set<Ref<EntityStore>> LISTENERS = ConcurrentHashMap.newKeySet();
+
     private NoiseMemory() {}
+
+    public static void listen(Ref<EntityStore> npc) {
+        if (LISTENERS.size() > 512) LISTENERS.removeIf(r -> !r.isValid());
+        LISTENERS.add(npc);
+    }
+
+    public static boolean isListening(Ref<EntityStore> npc) {
+        return LISTENERS.contains(npc);
+    }
 
     /** Keeps the new noise only if it is louder than what the listener still remembers. */
     static void remember(Ref<EntityStore> listener, Heard heard, double forgetSeconds) {
