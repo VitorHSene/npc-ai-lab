@@ -1,4 +1,4 @@
-package com.sene.vitor.npcailab.hearing;
+package com.sene.vitor.npcailab.config;
 
 import java.io.IOException;
 import java.io.Reader;
@@ -11,10 +11,10 @@ import java.util.Arrays;
 import java.util.Properties;
 
 /**
- * Tunables, read from hearing.properties in the mod's data folder; every public field is a key.
- * /aihearing reloads them live. Distances are in blocks; a distance of 0 turns that noise off.
+ * Tunables, read from senses.properties in the mod's data folder; every public field is a key.
+ * /aisenses reloads them live. Distances are in blocks; a distance of 0 turns that noise off.
  */
-public final class HearingConfig {
+public final class SensesConfig {
 
     public boolean debug = true;
     /** Below this the listener did not hear it (0..1). */
@@ -42,8 +42,31 @@ public final class HearingConfig {
     public double landDistance = 10;
     public double hardLandDistance = 18;
 
-    public static HearingConfig load(Path file) {
-        HearingConfig config = new HearingConfig();
+    /** A listener that heard something passes it to packmates (same role) within this range, a bit fainter. */
+    public double packShareRange = 16;
+    public double packShareFactor = 0.8;
+    public double packShareMinVolume = 0.15;
+
+    /** Holding one of these (comma-separated globs) leaves a scent point every scentEveryBlocks walked. */
+    public String scentItems = "*meat*";
+    public double scentEveryBlocks = 1.5;
+    public double scentLifetimeSeconds = 90;
+
+    /** A block a player places stays "new" to NPCs for this long; fearBlocks are kept at a distance instead of inspected. */
+    public double noveltySeconds = 300;
+    public String fearBlocks = "*Campfire*,*Fire*,*Brazier*";
+
+    public static boolean matchesAny(String id, String globs) {
+        if (id == null || globs == null || globs.isBlank()) return false;
+        for (String glob : globs.split(",")) {
+            String regex = "(?i)" + java.util.regex.Pattern.quote(glob.trim()).replace("*", "\\E.*\\Q");
+            if (id.matches(regex)) return true;
+        }
+        return false;
+    }
+
+    public static SensesConfig load(Path file) {
+        SensesConfig config = new SensesConfig();
         try {
             Properties p = new Properties();
             if (Files.exists(file)) {
@@ -59,7 +82,7 @@ public final class HearingConfig {
             }
             config.save(file);
         } catch (IOException | NumberFormatException | IllegalAccessException e) {
-            throw new IllegalStateException("Bad hearing config " + file + ": " + e.getMessage(), e);
+            throw new IllegalStateException("Bad senses config " + file + ": " + e.getMessage(), e);
         }
         return config;
     }
@@ -69,11 +92,11 @@ public final class HearingConfig {
         Properties p = new Properties();
         for (Field f : fields()) p.setProperty(f.getName(), String.valueOf(f.get(this)));
         Files.createDirectories(file.getParent());
-        try (Writer w = Files.newBufferedWriter(file)) { p.store(w, "NPC hearing tunables, distances in blocks, 0 = off"); }
+        try (Writer w = Files.newBufferedWriter(file)) { p.store(w, "NPC senses tunables, distances in blocks, 0 = off"); }
     }
 
     private static Field[] fields() {
-        return Arrays.stream(HearingConfig.class.getFields())
+        return Arrays.stream(SensesConfig.class.getFields())
                 .filter(f -> !Modifier.isStatic(f.getModifiers()))
                 .toArray(Field[]::new);
     }
