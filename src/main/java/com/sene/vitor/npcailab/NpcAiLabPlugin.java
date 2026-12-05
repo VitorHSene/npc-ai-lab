@@ -11,6 +11,7 @@ import com.sene.vitor.npcailab.hearing.BuilderSensorHeardNoise;
 import com.sene.vitor.npcailab.hearing.Hearing;
 import com.sene.vitor.npcailab.hearing.HearingConfig;
 import com.sene.vitor.npcailab.hearing.MovementNoiseSystem;
+import com.sene.vitor.npcailab.hunt.BuilderSensorHuntScore;
 
 import java.nio.file.Path;
 import java.util.logging.Level;
@@ -29,6 +30,7 @@ public class NpcAiLabPlugin extends JavaPlugin {
         getEntityStoreRegistry().registerSystem(new MovementNoiseSystem(hearing));
         // Roles load after setup, so the sensor type must exist by now.
         NPCPlugin.get().registerCoreComponentType(BuilderSensorHeardNoise.TYPE, BuilderSensorHeardNoise::new);
+        NPCPlugin.get().registerCoreComponentType(BuilderSensorHuntScore.TYPE, BuilderSensorHuntScore::new);
 
         getCommandRegistry().registerCommand(new AiCommand());
         getCommandRegistry().registerCommand(new AiSpawnCommand());
