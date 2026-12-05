@@ -50,10 +50,8 @@ public final class SensesConfig {
     /** Holding one of these (comma-separated globs) leaves a scent point every scentEveryBlocks walked. */
     public String scentItems = "*meat*";
     public double scentEveryBlocks = 1.5;
-    public double scentLifetimeSeconds = 90;
 
-    /** A block a player places stays "new" to NPCs for this long; fearBlocks are kept at a distance instead of inspected. */
-    public double noveltySeconds = 300;
+    /** Placed blocks matching these (comma-separated globs) are feared and kept at a distance instead of inspected. */
     public String fearBlocks = "*Campfire*,*Fire*,*Brazier*";
 
     public static boolean matchesAny(String id, String globs) {

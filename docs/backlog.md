@@ -9,24 +9,24 @@ Ideias por camada. Percepção = o que o NPC sabe; decisão = o que ele escolhe 
 - [ ] **Cheiro com rastro** (`SmelledScent`): carne na mão deixa um rastro que decai; o lobo fareja (`SniffAir`) e segue a trilha (`Track`). Não depende de linha de visão; água apaga, vento leva para um lado. O engine só tem `ItemInHand` (raio instantâneo, sem rastro).
 
 ## Prioridade do lobo (do estudo de comportamento real, 12-05)
-1. **Caça calculada + cerco:** avaliar a presa (de costas, isolada, ferida, fugindo) por utility; atacar ou desistir se ela enfrentar; papéis no bando: pressionar por trás e cortar pelos flancos. Inclui a emboscada.
-2. **Neofobia:** bloco colocado, fogueira ou objeto novo no território: circular à distância antes de chegar perto. Recuar rosnando diante de fogo ou grupo grande.
-3. **Uivo de chamado e resposta em coro** (Beacon).
-4. **Cheiro com rastro + marcas de território** (cruzamentos, pedras).
+1. ✅ **Caça calculada + cerco:** avaliar a presa (de costas, isolada, ferida, fugindo) por utility; atacar ou desistir se ela enfrentar; papéis no bando: pressionar por trás e cortar pelos flancos. Inclui a emboscada.
+2. ✅ **Neofobia:** bloco colocado, fogueira ou objeto novo no território: circular à distância antes de chegar perto. Recuar rosnando diante de fogo ou grupo grande.
+3. ✅ **Uivo de chamado e resposta em coro** (Beacon).
+4. ✅ **Cheiro com rastro** (feito). Marcas de território: a fazer.
 5. **Vida social e patrulha:** saudação ao líder, descansar junto, brincadeira, fila atrás do líder.
 - Depois: terreno (trilhas, pontos altos, descanso), carcaças, corvos, disputa com urso, toca e filhotes.
 - Animações que o lobo não tem: convite para brincar, marcar, lamber, rosnar, comer. Adaptar ou pedir à artista.
 
 ## Decisão
 - [x] **Comer carne largada:** fareja com o focinho no chão (`Track` + som), vai até a carne, mastiga (`Track` + som) e ela some. Peças do engine (`DroppedItem`, `Seek`, `PickUpItem` `Destroy`).
-- [ ] **Emboscada:** se viu o alvo e o alvo não está olhando para ele, espreita em silêncio (andar lento, sem som de passo) e ataca de perto, em vez de ameaçar. Escolha por utility (de costas, distância, sozinho). Stalker usa `CrouchWalk`; o lobo só anda devagar.
+- [x] **Emboscada:** se viu o alvo e o alvo não está olhando para ele, espreita em silêncio (andar lento, sem som de passo) e ataca de perto, em vez de ameaçar. Escolha por utility (de costas, distância, sozinho). Stalker usa `CrouchWalk`; o lobo só anda devagar.
 - [ ] **Stalker:** rondar, desconfiar, investigar, procurar, caçar (ver `audicao.md`) + o Director.
 
 ## Social
-- [ ] **Uivar para chamar o bando** ao avistar um inimigo, antes de atacar. O template já tem uivo de ameaça (`ThreatenAnimation: Howl`) e chamado de bando (`Beacon` `Flock_Attack`); falta o chamado vir antes do ataque e alcançar quem está longe.
-- [ ] **Cooperação:** um lobo ouve e chama o bando para investigar junto; o líder leva para o bando a comida que achou.
+- [x] **Uivar para chamar o bando** ao avistar um inimigo, antes de atacar. O template já tem uivo de ameaça (`ThreatenAnimation: Howl`) e chamado de bando (`Beacon` `Flock_Attack`); falta o chamado vir antes do ataque e alcançar quem está longe.
+- [x] **Cooperação:** um lobo ouve e passa para o bando (feito); o líder leva para o bando a comida que achou.
 - [ ] **Filhotes:** o jogo não tem modelo de filhote de lobo; testar um `Wolf_Black` em escala menor como asset próprio. Bando = líder, adultos, filhotes. Referência da Hypixel: `_Core/Tests/Test_Wolf_Pack.json` e `Test_Beacon_Wolf_Leader.json`.
-- [ ] **Lugar de descanso:** escolher onde deitar por pontuação (EQS): cobertura acima (sombra, folhas), abrigo do vento, perto do bando, longe de ameaça. Hoje ele deita onde estiver.
+- [x] **Lugar de descanso:** escolher onde deitar por pontuação (EQS): cobertura acima (sombra, folhas), abrigo do vento, perto do bando, longe de ameaça. Hoje ele deita onde estiver.
 - [ ] **Brincar:** lobos do mesmo bando brincam entre si quando não há ameaça (`Greet`, `Sit`).
 
 ## Achados sobre o engine (para o doc de design)
