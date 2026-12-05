@@ -4,15 +4,19 @@ Ideias por camada. Percepção = o que o NPC sabe; decisão = o que ele escolhe 
 
 ## Percepção
 - [x] **Audição** (`HeardNoise`): eventos de som, queda pela distância, paredes abafam, posição imprecisa. Ver `audicao.md`.
-- [ ] **Mais fontes de som:** passo andando e correndo (agachado e devagar não), pulo, queda, golpe; NPCs emitem briga, morte, corrida.
+- [x] **Passos do jogador:** andando, correndo e em disparada, pulo e queda, deduzidos do estado de movimento. Agachado é silencioso.
+- [ ] **Mais fontes de som:** golpe; NPCs emitem briga, morte, corrida.
 - [ ] **Cheiro com rastro** (`SmelledScent`): carne na mão deixa um rastro que decai; o lobo fareja (`SniffAir`) e segue a trilha (`Track`). Não depende de linha de visão; água apaga, vento leva para um lado. O engine só tem `ItemInHand` (raio instantâneo, sem rastro).
 
 ## Decisão
-- [ ] **Comer carne largada:** ligar no template o `DroppedItem` `"*meat*"` + `PickUpItem` (as peças já existem, o Trork usa `Component_Trork_Sensor_Dropped_Meat`). Trabalho de JSON.
+- [x] **Comer carne largada:** fareja (`SniffAir` + som), vai até a carne, mastiga (`Track` + som) e ela some. Peças do engine (`DroppedItem`, `Seek`, `PickUpItem` `Destroy`).
 - [ ] **Emboscada:** se viu o alvo e o alvo não está olhando para ele, espreita em silêncio (andar lento, sem som de passo) e ataca de perto, em vez de ameaçar. Escolha por utility (de costas, distância, sozinho). Stalker usa `CrouchWalk`; o lobo só anda devagar.
 - [ ] **Stalker:** rondar, desconfiar, investigar, procurar, caçar (ver `audicao.md`) + o Director.
 
 ## Social
+- [ ] **Uivar para chamar o bando** ao avistar um inimigo, antes de atacar. O template já tem uivo de ameaça (`ThreatenAnimation: Howl`) e chamado de bando (`Beacon` `Flock_Attack`); falta o chamado vir antes do ataque e alcançar quem está longe.
+- [ ] **Cooperação:** um lobo ouve e chama o bando para investigar junto; o líder leva para o bando a comida que achou.
+- [ ] **Filhotes:** o jogo não tem modelo de filhote de lobo; testar um `Wolf_Black` em escala menor como asset próprio. Bando = líder, adultos, filhotes. Referência da Hypixel: `_Core/Tests/Test_Wolf_Pack.json` e `Test_Beacon_Wolf_Leader.json`.
 - [ ] **Brincar:** lobos do mesmo bando brincam entre si quando não há ameaça (`Greet`, `Sit`).
 
 ## Achados sobre o engine (para o doc de design)
@@ -21,3 +25,5 @@ Ideias por camada. Percepção = o que o NPC sabe; decisão = o que ele escolhe 
 - Passo, pulo e queda só existem no cliente (`FootstepIntervals`); o servidor não sabe que houve um passo.
 - O A* desiste com 400 nós; o lobo "fica perdido" contornando um muro de 30 blocos.
 - O predador perde o alvo atrás de uma parede e desiste em poucos segundos.
+- Lobos não comem carne do chão, embora as peças existam (Trork e goblins usam).
+- Não há modelo de filhote de lobo; outras espécies têm (`Calf`, `Piglet`, `Feran_Cub`).
