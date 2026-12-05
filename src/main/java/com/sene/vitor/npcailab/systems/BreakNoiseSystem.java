@@ -24,7 +24,7 @@ import org.joml.Vector3i;
 import javax.annotation.Nonnull;
 
 /** A player breaking a block makes a noise as far as that block's own break sound carries. */
-public final class  BreakNoiseSystem extends EntityEventSystem<EntityStore, BreakBlockEvent> {
+public final class BreakNoiseSystem extends EntityEventSystem<EntityStore, BreakBlockEvent> {
 
     private final Hearing hearing;
 
