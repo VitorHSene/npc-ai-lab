@@ -29,7 +29,7 @@ public final class NoiseMemory {
     }
 
     /** Returns and forgets the noise, so one noise triggers one reaction. Null when nothing fresh enough. */
-    static Heard take(Ref<EntityStore> listener, double minVolume, double maxAgeSeconds) {
+    public static Heard take(Ref<EntityStore> listener, double minVolume, double maxAgeSeconds) {
         if (!listener.isValid()) {
             HEARD.remove(listener);
             return null;

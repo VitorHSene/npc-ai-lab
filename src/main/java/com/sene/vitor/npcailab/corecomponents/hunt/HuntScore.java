@@ -1,4 +1,4 @@
-package com.sene.vitor.npcailab.hunt;
+package com.sene.vitor.npcailab.corecomponents.hunt;
 
 /**
  * How good a hunting opportunity is, 0..1. Each factor is 0..1; standsGround counts against.
