@@ -42,3 +42,4 @@ Ideias por camada. Percepção = o que o NPC sabe; decisão = o que ele escolhe 
 - O engine recusa `Once` num sensor que controla uma etapa com movimento (`BodyMotion`).
 - Estado não pode ser parâmetro calculado; dentro de Component, sair para um estado do template exige `ParentState` + `_ImportStates`/`_ExportStates`.
 - O lobo do Hytale usa o uivo (`Howl`) como animação de ameaça (`ThreatenAnimation`), embora o modelo tenha `Threaten`. No combate em bando, quem espera a vez fica "uivando" em vez de rosnar.
+- O movimento dos NPCs não evita blocos que causam dano (fogueira): `MaintainDistance` (rodear) e a perseguição passam por cima e o NPC se queima. Uma regra reativa ("fogo a menos de 3 blocos, afaste-se") oscila e não resolve; o certo é custo de perigo no pathfinding e no steering do engine, para todo NPC.
