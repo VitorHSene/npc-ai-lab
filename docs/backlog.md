@@ -37,3 +37,7 @@ Ideias por camada. Percepção = o que o NPC sabe; decisão = o que ele escolhe 
 - O predador perde o alvo atrás de uma parede e desiste em poucos segundos.
 - Lobos não comem carne do chão, embora as peças existam (Trork e goblins usam).
 - Não há modelo de filhote de lobo; outras espécies têm (`Calf`, `Piglet`, `Feran_Cub`).
+- O lobo do Hytale uiva sem som: não existe som de uivo de lobo nos assets; a animação `Howl` é só visual.
+- Uma instrução que agrupa outras sem sensor usa o `NullSensor` (sempre verdadeiro): num Component, ela "vence" sempre e bloqueia tudo depois dela. Todo Component com várias instruções precisa de um sensor de entrada.
+- O engine recusa `Once` num sensor que controla uma etapa com movimento (`BodyMotion`).
+- Estado não pode ser parâmetro calculado; dentro de Component, sair para um estado do template exige `ParentState` + `_ImportStates`/`_ExportStates`.
