@@ -33,7 +33,6 @@ Ideas by layer. Perception = what the NPC knows; decision = what it chooses to d
 - Role hearing is a presence radius that goes through walls and locks onto the target: hearing becomes seeing.
 - `HearingRange: 0` is documented as "off", but the template reuses the value as a `Range` (Beacon, target switch, `/2` when investigating) and zero fails validation. Use 0.1.
 - Footsteps, jumps and falls only exist on the client (`FootstepIntervals`); the server never knows a step happened.
-- The A* gives up at 400 nodes; a wolf "gets lost" going around a 30-block wall.
 - The predator loses its target behind a wall and gives up within seconds.
 - Wolves do not eat meat from the ground, although the pieces exist (Trorks and goblins use them).
 - There is no wolf pup model; other species have one (`Calf`, `Piglet`, `Feran_Cub`).
